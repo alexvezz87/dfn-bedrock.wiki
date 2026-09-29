@@ -21,14 +21,12 @@
 
 Accedendo al pannello di controllo WordPress dal menu laterale **FAI Prenotazioni > Tabellone Eventi**, si accede alla schermata principale di gestione.
 
-![Tabellone Eventi](images/dashboard-eventi.png)
-
 In questa schermata puoi:
-- **Visualizzare tutti gli eventi attivi e passati** con data, luogo, orari e capienza totale occupata.
-- **Creare un nuovo evento** con il pulsante blu in alto a destra `+ Crea Nuovo Evento`.
+- **Visualizzare tutti gli eventi attivi e passati** con indicazione chiara di: data, luogo, orario, canali di vendita e posti totali occupati.
+- **Creare un nuovo evento** cliccando sul pulsante `+ Crea Nuovo Evento` in alto a destra.
 - **Modificare** un evento esistente per cambiarne descrizioni, orari o quote.
-- **Duplicare** un evento già configurato per crearne rapidamente una copia (utile per eventi ricorrenti).
-- **Accedere direttamente ai Turni, alle Prenotazioni o al Check-in**.
+- **Duplicare** un evento già configurato per generarne rapidamente una copia (ideale per eventi ricorrenti o su più giorni).
+- **Accedere direttamente ai Turni, all'elenco Prenotazioni o alla schermata di Check-in**.
 
 ---
 
@@ -45,11 +43,11 @@ Per creare un evento bastano 4 semplici passaggi:
 
 1. **Dati Principali**: Inserisci il nome dell'evento, il luogo (es. *Basilica di San Gaudenzio*), l'indirizzo e la data di svolgimento.
 2. **Quote di Partecipazione**:
-   - **Quota Intera**: per i non iscritti al FAI.
-   - **Quota Ridotta Soci FAI**: tariffa agevolata riservata a chi possiede una tessera FAI valida.
+   - **Quota Intera**: importo per i visitatori non iscritti al FAI.
+   - **Quota Ridotta Soci FAI**: tariffa agevolata riservata a chi possiede una tessera FAI in corso di validità.
    - **Gratuito**: se l'evento non prevede alcun contributo.
 3. **Modalità di Ingresso**:
-   - **Flusso Libero**: il visitatore può accedere liberamente in qualsiasi momento della fascia oraria aperta.
+   - **Flusso Libero**: il visitatore può accedere liberamente in qualsiasi momento della fascia oraria di apertura.
    - **Fasce Orarie (Turni)**: il visitatore sceglie uno specifico orario di ingresso (es. ogni 15 o 30 minuti).
 4. **Salvataggio**: Clicca su **Pubblica** per renderlo subito prenotabile sul sito web, oppure salvalo come **Bozza** se vuoi completarlo in un secondo momento.
 
@@ -57,26 +55,33 @@ Per creare un evento bastano 4 semplici passaggi:
 
 ## 3. Gestione dei Turni Orari e delle Capienze
 
-Se l'evento prevede visite a gruppi scaglionati, puoi configurare i singoli turni tramite il pulsante **Turni** sul tabellone eventi:
+Se l'evento prevede visite guidate o ingressi a gruppi scaglionati, puoi configurare i singoli turni tramite il pulsante **Turni** sul tabellone eventi:
 
 - **Generazione Automatica**: Puoi indicare l'orario di inizio (es. `10:00`), l'orario di fine (es. `18:00`), la durata di ciascun turno (es. `20 minuti`) e il numero massimo di persone ammesse per turno (es. `15 posti`). Il sistema creerà automaticamente tutte le fasce orarie.
-- **Blocco Manuale di un Turno**: Se un gruppo o una scolaresca ha riservato privatamente un orario, puoi disattivare quel singolo slot con un click per non renderlo più selezionabile dal pubblico.
+- **Blocco Manuale di un Turno**: Se un gruppo, una scolaresca o ospiti d'onore hanno riservato privatamente un orario, puoi disattivare quel singolo slot con un click per non renderlo più selezionabile dal pubblico.
 - **Posti Residui in Tempo Reale**: Il tabellone mostra quanti posti sono già stati prenotati e quanti ne rimangono ancora liberi per ogni singolo turno.
 
 ---
 
 ## 4. Come Prenota il Visitatore dal Sito
 
-Il pubblico che visita il sito trova il modulo interattivo di prenotazione:
+Il pubblico che visita il sito web trova il modulo interattivo di prenotazione:
 
-![Widget di Prenotazione](images/widget-prenotazione.png)
+```
+┌─────────────────────────────────────────────────────────────────┐
+│                    WIDGET PRENOTAZIONE SITO                     │
+│  [1. Calendario / Data]  ──>  [2. Fascia Oraria / Turno]        │
+│  [3. Numero Biglietti]   ──>  [4. Dati Partecipanti & FAI]      │
+│  [5. Recapiti Contatto]  ──>  [6. Pagamento Online / In Loco]   │
+└─────────────────────────────────────────────────────────────────┘
+```
 
 Il flusso per il visitatore è intuitivo:
 1. **Scelta di Data e Turno**: Il visitatore seleziona il giorno sul calendario e l'orario desiderato tra quelli che hanno ancora posti disponibili.
 2. **Selezione Biglietti**: Sceglie il numero di partecipanti (Interi e Ridotti FAI). Se seleziona *Ridotto FAI*, il modulo richiede l'inserimento del **Numero di Tessera FAI**.
 3. **Dati di Contatto**: Inserisce Nome, Cognome, Email e Telefono per ricevere la conferma e i biglietti.
 4. **Scelta del Pagamento**:
-   - **Carta di Credito / Online**: Conferma istantanea e addebito sicuro.
+   - **Carta di Credito / Online**: Conferma istantanea e addebito sicuro tramite gateway.
    - **Pagamento in Loco (Contanti / POS al desk)**: La prenotazione viene riservata e il saldo avverrà fisicamente al momento dell'accoglienza.
 5. **Ricezione Biglietto**: Al termine della procedura, il visitatore riceve una **email di conferma** con allegato il biglietto PDF contenente il **QR Code univoco** da mostrare all'ingresso.
 
@@ -94,10 +99,7 @@ La piattaforma garantisce che le quote ridotte siano applicate solo ai veri soci
 Se il visitatore inserisce un numero di tessera non ancora presente nel database (ad esempio un nuovo socio o un socio di un'altra Delegazione):
 1. La prenotazione entra nello stato **"In Attesa di Verifica Tessera"**.
 2. La Segreteria apre il menu **FAI Soci > Prenotazioni in Attesa**.
-3. Cliccando su **Verifica & Approva**, si apre la finestra di controllo:
-
-![Verifica e Approvazione Tessera](images/validazione-tessera-modal.png)
-
+3. Cliccando su **Verifica & Approva**, si apre la finestra di controllo.
 4. La Segreteria inserisce:
    - Il **Numero di Tessera FAI** e la data di scadenza.
    - L'eventuale spunta **Registrato su SiVol FAI** (per attestare l'avvenuto controllo sul gestionale nazionale).
@@ -117,7 +119,7 @@ La Segreteria può utilizzare la schermata **FAI Prenotazioni > Desk Rapido**:
 
 ---
 
-## 7. Check-in all'Ingresso con lo Smartphone
+## 7. Check-in all'Ingresso con lo Smartphone (App Scanner)
 
 I volontari addetti all'accoglienza non hanno bisogno di scaricare app dagli store: basta aprire il browser dello smartphone all'indirizzo `/gestione-eventi/`.
 
