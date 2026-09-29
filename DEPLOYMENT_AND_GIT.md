@@ -1,47 +1,93 @@
-# 🚀 Git Workflow, Branching & Deployment
+# 🚀 Ambienti di Sviluppo, Git Workflow & CI/CD Deployment
 
-Il progetto adotta un modello di branching strutturato per garantire stabilità, isolamento delle feature e rilasci controllati tra ambienti di sviluppo, staging e produzione.
+Il progetto **DFN Bedrock** adotta un'architettura a **tre ambienti distinti** e un modello di branching strutturato per garantire massima stabilità, isolamento delle funzionalità e rilasci controllati.
 
 ---
 
-## 1. Struttura dei Rami Git
+## 1. Mappa dei Tre Ambienti
+
+```mermaid
+flowchart TD
+    subgraph Local ["💻 1. Ambiente Locale (Local Dev)"]
+        L_Dev["Sviluppo & Debugging<br>• Roots Bedrock / PHP 8.3<br>• Local DB & .env"]
+    end
+
+    subgraph Staging ["🧪 2. Ambiente di Staging (Collaudo)"]
+        S_URL["URL: staging.dfnprenotazioni.it<br>• Branch: staging<br>• .env.staging & DB isolato"]
+        S_Test["Test funzionali, simulazione pagamenti e verifica FAI"]
+    end
+
+    subgraph Production ["🚀 3. Ambiente di Produzione (Live)"]
+        P_URL["URL: dfnprenotazioni.it<br>• Branch: main<br>• .env.production & DB live"]
+        P_Live["Esercizio attivo al pubblico e delegazione"]
+    end
+
+    Local -->|Push feature branch & Merge| Staging
+    Staging -->|Collaudo superato & Merge| Production
+```
+
+### Dettaglio Ambienti:
+
+| Caratteristica | 💻 Locale (Local Development) | 🧪 Staging (Collaudo & Test) | 🚀 Produzione (Live / Esercizio) |
+|---|---|---|---|
+| **Scopo** | Sviluppo attivo, debug, linting e test unitari | Test di integrazione, verifica staff, simulazione flussi | Ambiente live per il pubblico e delegazione |
+| **URL Web** | `http://dfn-bedrock.local` (o server locale) | `https://staging.dfnprenotazioni.it` | `https://dfnprenotazioni.it` |
+| **Branch Git** | Feature branch (es. `dfn-2.1-gestione-volontari`) | `staging` | `main` |
+| **Database** | Database locale isolato | Database di test staging dedicato | Database di produzione MySQL live |
+| **Configurazione** | `.env` locale | `.env.staging` | `.env.production` |
+| **Gateway Pagamenti** | Sandbox / Test mode | Sandbox / Test mode | Modalità Live reale |
+| **Notifiche Email** | Mailtrap / Log locale | Destinatari di test / Staff | Utenti e visitatori reali |
+
+---
+
+## 2. Struttura dei Rami Git
 
 ```mermaid
 gitGraph
-    commit id: "v1.0"
+    commit id: "v1.0 - Core Engine"
     branch dfn-2.0-gestione-prenotazioni
     checkout dfn-2.0-gestione-prenotazioni
     commit id: "feat: Booking Engine v2.0"
-    commit id: "feat: PWA Scanner"
+    commit id: "feat: PWA Scanner & Botteghino"
     branch dfn-2.1-gestione-volontari
     checkout dfn-2.1-gestione-volontari
-    commit id: "feat: Volunteer System"
+    commit id: "feat: Volunteer System & Roles"
     checkout main
-    merge dfn-2.1-gestione-volontari id: "Merge to Main"
+    merge dfn-2.1-gestione-volontari id: "Merge to Main (v2.1)"
     checkout staging
     merge main id: "Deploy Staging"
 ```
 
 ### Ruolo dei Rami:
-- **`dfn-2.0-gestione-prenotazioni`**: Ramo base del motore di prenotazione avanzato, editor eventi, widget, PWA e allocazione posti.
-- **`dfn-2.1-gestione-volontari`**: Ramo attivo di sviluppo per il modulo volontari FAI, turni, anagrafiche e area `/mio-account/`.
-- **`main`**: Ramo di riferimento della produzione.
-- **`staging`**: Ramo allineato all'ambiente di collaudo e test pre-produzione.
+- **`main`**: Ramo protetto di produzione. Qualsiasi merge su `main` riflette il codice live in produzione.
+- **`staging`**: Ramo di pre-rilascio allineato all'ambiente di collaudo.
+- **`dfn-2.1-gestione-volontari`**: Ramo dedicato alle funzionalità del modulo volontari, turni, ruoli e anagrafica SiVol.
+- **`dfn-2.0-gestione-prenotazioni`**: Ramo di riferimento per le migliorie al motore di prenotazione, widget e scanner.
 
 ---
 
-## 2. Policy di Sviluppo & Merge
-1. **Regola fondamentale**: Ogni modifica al core del motore di prenotazione deve essere effettuata su `dfn-2.0-gestione-prenotazioni` e poi propagata tramite merge a cascata su `dfn-2.1-gestione-volontari`, `main` e `staging`.
-2. **Allineamento**: Prima di effettuare modifiche a un modulo, verificare sempre che il proprio ramo locale sia allineato con `git fetch origin` e `git pull`.
+## 3. Pipeline CI/CD & Modalità di Deployment
+
+Il rilascio dei file su Staging e Produzione è completamente automatizzato tramite **GitHub Actions**:
+
+1. **Deploy automatico su Staging:**
+   - **Trigger:** Ogni push o merge sul ramo `staging`.
+   - **Workflow:** `.github/workflows/deploy-staging.yml`.
+   - **Azione:** Sincronizza i file del tema (`web/app/themes/dfn-theme/`) sul server di staging.
+
+2. **Deploy automatico su Produzione:**
+   - **Trigger:** Ogni push o merge sul ramo `main`.
+   - **Workflow:** `.github/workflows/deploy.yml`.
+   - **Azione:** Sincronizza in modo sicuro i file del tema su `dfnprenotazioni.it`.
+
+3. **Deploy Manuale / Patch Rapida:**
+   - In caso di necessità operative, è disponibile la sincronizzazione diretta HTTP/FTP tramite endpoint cifrato `deploy_file.php` per aggiornare singoli file critici in tempo reale.
 
 ---
 
-## 3. Ambienti & Deployment FTP
+## 4. Best Practice per lo Sviluppo
 
-| Ambiente | URL | Server FTP | Modalità Sync |
-|---|---|---|---|
-| **Produzione** | `https://www.dfnprenotazioni.it` | `ftp.dfnprenotazioni.it` | Sync via script automatico / GitHub Actions |
-| **Staging** | `https://staging.dfnprenotazioni.it` | `ftp.dfnprenotazioni.it` | Sync via script automatico / GitHub Actions |
-
-### Percorso di pubblicazione:
-I file sorgente del tema modificati in `web/app/themes/dfn-theme/` vengono sincronizzati ricorsivamente sul percorso remoto corrispondente (`web/app/themes/dfn-theme/`).
+1. **Mai sviluppare direttamente su `main` o in produzione:** Tutte le modifiche vengono scritte in locale su un feature branch dedicato.
+2. **Issue su GitHub obbligatoria:** Per ogni bugfix o nuova feature viene associata una issue di riferimento per tracciare decisioni, commit e motivazioni.
+3. **Flusso di rilascio standard:**
+   $$\text{Sviluppo Locale} \longrightarrow \text{Push Branch} \longrightarrow \text{Merge su staging} \longrightarrow \text{Test} \longrightarrow \text{Merge su main} \longrightarrow \text{Deploy Produzione}$$
