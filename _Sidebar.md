@@ -1,5 +1,6 @@
 ### 📖 Manuali Utente
 - **[📘 Manuale v2.0 - Prenotazioni](MANUAL_V20_PRENOTAZIONI)**
+- **[📙 Manuale v2.1 - Volontari FAI](MANUAL_V21_VOLONTARI)**
 
 ---
 ### 📚 Documentazione Tecnica

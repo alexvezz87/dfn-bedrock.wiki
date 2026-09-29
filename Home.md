@@ -9,7 +9,7 @@ Questa base di conoscenza contiene sia la documentazione tecnica per sviluppator
 ## 📘 Manuali Utente & Guide Operative (Non Tecniche)
 
 - [📘 **Manuale v2.0: Gestione Eventi, Prenotazioni, Soci FAI & Check-in**](MANUAL_V20_PRENOTAZIONI)
-- 📙 *Manuale v2.1: Gestione Volontari, Squadre (Team) & Riunioni* (In arrivo con rilascio v2.1)
+- [📙 **Manuale v2.1: Gestione Volontari FAI, Anagrafiche & Area Riservata**](MANUAL_V21_VOLONTARI) *(in aggiornamento continuo)*
 - 📗 *Manuale v2.2: Gestione Convenzioni FAI* (Pianificato)
 
 ---
