@@ -9,11 +9,12 @@
 1. [Il Tabellone Eventi (Panoramica)](#1-il-tabellone-eventi)
 2. [Come Creare o Modificare un Evento](#2-come-creare-o-modificare-un-evento)
 3. [Gestione dei Turni Orari e delle Capienze](#3-gestione-dei-turni-orari-e-delle-capienze)
-4. [Come Prenota il Visitatore dal Sito](#4-come-prenota-il-visitatore-dal-sito)
+4. [Come Prenota il Visitatore dal Sito (Nuovo Booking Widget)](#4-come-prenota-il-visitatore-dal-sito)
 5. [Gestione e Validazione delle Tessere FAI](#5-gestione-e-validazione-delle-tessere-fai)
 6. [Desk Prenotazione Rapida (Botteghino in Loco)](#6-desk-prenotazione-rapida-botteghino-in-loco)
 7. [Check-in all'Ingresso con lo Smartphone (App Scanner)](#7-check-in-allingresso-con-lo-smartphone)
 8. [Report Presenze e Chiusura Contabile](#8-report-presenze-e-chiusura-contabile)
+9. [Promozioni, Newsletter & Marketing Eventi](#9-promozioni-newsletter--marketing-eventi)
 
 ---
 
@@ -63,27 +64,34 @@ Se l'evento prevede visite guidate o ingressi a gruppi scaglionati, puoi configu
 
 ---
 
-## 4. Come Prenota il Visitatore dal Sito
+## 4. Come Prenota il Visitatore dal Sito (Nuovo Booking Widget)
 
-Il pubblico che visita il sito web trova il modulo interattivo di prenotazione:
+Il pubblico che visita il sito web trova il modulo interattivo di prenotazione integrato nella pagina dell'evento tramite lo shortcode `[dfn_booking_widget]`:
 
 ```
 ┌─────────────────────────────────────────────────────────────────┐
 │                    WIDGET PRENOTAZIONE SITO                     │
 │  [1. Calendario / Data]  ──>  [2. Fascia Oraria / Turno]        │
-│  [3. Numero Biglietti]   ──>  [4. Dati Partecipanti & FAI]      │
+│  [3. Scelta Tariffe]     ──>  [4. Dati Partecipanti & FAI]      │
 │  [5. Recapiti Contatto]  ──>  [6. Pagamento Online / In Loco]   │
 └─────────────────────────────────────────────────────────────────┘
 ```
 
-Il flusso per il visitatore è intuitivo:
+### Il Nuovo Design del Selettore Biglietti & Tariffe
+A partire dalla versione 2.0.1, il widget di prenotazione adotta una veste grafica rinnovata per offrire massima chiarezza e accessibilità sia su desktop che da smartphone:
+- **Palette Ufficiale FAI**: La tariffa riservata ai **Soci FAI** è evidenziata con il caratteristico **Verde Bosco FAI** (`#004b23`), mentre la tariffa **Intero** ordinaria è valorizzata dall'**Arancio Istituzionale FAI** (`#d97706`).
+- **Selettori Stepper Unificati**: I comandi di quantità presentano pulsanti compatti `−` e `+` con campi numerici centrati e tipografia alleggerita a spessore naturale (*font-weight* ottimizzato) per prevenire affaticamento visivo.
+- **Diciture Distinte**: Le indicazioni di tipologia (*Intero* e *Ridotto soci FAI*) sono collocate direttamente sotto le caselle di selezione, eliminando badge ripetitivi a fondo card e garantendo un respiro visivo armonioso.
+
+Il flusso per il visitatore è immediato:
 1. **Scelta di Data e Turno**: Il visitatore seleziona il giorno sul calendario e l'orario desiderato tra quelli che hanno ancora posti disponibili.
-2. **Selezione Biglietti**: Sceglie il numero di partecipanti (Interi e Ridotti FAI). Se seleziona *Ridotto FAI*, il modulo richiede l'inserimento del **Numero di Tessera FAI**.
+2. **Selezione Biglietti & Verifica FAI**: Sceglie il numero di partecipanti. Se seleziona uno o più posti *Ridotto Soci FAI*, il modulo apre la casella per inserire il **Numero di Tessera FAI**.
 3. **Dati di Contatto**: Inserisce Nome, Cognome, Email e Telefono per ricevere la conferma e i biglietti.
 4. **Scelta del Pagamento**:
-   - **Carta di Credito / Online**: Conferma istantanea e addebito sicuro tramite gateway.
+   - **Carta di Credito / Online (Stripe)**: Conferma istantanea e addebito sicuro con emissione immediata dei biglietti.
    - **Pagamento in Loco (Contanti / POS al desk)**: La prenotazione viene riservata e il saldo avverrà fisicamente al momento dell'accoglienza.
 5. **Ricezione Biglietto**: Al termine della procedura, il visitatore riceve una **email di conferma** con allegato il biglietto PDF contenente il **QR Code univoco** da mostrare all'ingresso.
+
 
 ---
 
@@ -155,3 +163,26 @@ Al termine della giornata o dell'evento, la Segreteria e il Capo Delegazione pos
   - Totale quote incassate online tramite carta.
   - Totale quote riscosse in contanti o POS al banco accoglienza.
   - Quadratura precisa di cassa per la chiusura evento.
+
+---
+
+## 9. Promozioni, Newsletter & Marketing Eventi
+
+Per massimizzare le presenze e raggiungere il pubblico fidelizzato della Delegazione, il menu **FAI Prenotazioni > Promozioni & Newsletter** permette di lanciare campagne promozionali mirate:
+
+1. **Creazione della Campagna**:
+   - Seleziona l'evento culturale desiderato: il sistema carica in automatico la locandina ufficiale e i prezzi.
+   - Inserisci l'oggetto, il testo introduttivo, il corpo formattato e l'etichetta del pulsante di prenotazione (*CTA*).
+2. **Invio Controllato a Lotti (Batch Engine)**:
+   - La spedizione viene gestita in automatico dal server a lotti scaglionati (es. 25 email ogni 5 minuti).
+   - Questa procedura garantisce che le email arrivino regolarmente nella casella principale dei destinatari, evitando filtri antispam e blacklist.
+3. **Monitoraggio e Statistiche Live**:
+   - La schermata riassume in tempo reale:
+     - **Aperture (Open Rate)**: percentuale e numero di destinatari che hanno aperto il messaggio.
+     - **Click (CTR)**: quante persone hanno cliccato sul pulsante di prenotazione.
+     - **Conversioni & Incasso**: ordini effettivi generati e importo totale (€) riscosso dalla campagna.
+   - Nella tabella dei destinatari è possibile effettuare ricerche rapide per nome o email, filtrare per stato (*Inviate, Aperte, Convertite*) e scorrere le pagine con il selettore (20, 50, 100 righe per pagina).
+
+> 📖 Per la documentazione tecnica approfondita, la configurazione dei lotti e le procedure di emergenza, consulta la guida dedicata [Modulo Promozioni & Newsletter Eventi](PROMOTIONS_AND_MARKETING).
+
+
